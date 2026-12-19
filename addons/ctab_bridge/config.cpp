@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 
-// Messaging between the Solus devices and other cTab mods on the same server (MokTech catTab, stock cTab). It only
+// Messaging between the Solus devices and other cTab mods on the same server (RRI catTab, stock cTab). It only
 // raises and listens to their own receive events: nothing of theirs is inherited, overridden or changed, and it does
 // nothing when they are not loaded. GPL-2.0 like the rest of the ctab* addons.
 class CfgPatches {

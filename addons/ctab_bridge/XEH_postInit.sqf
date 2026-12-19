@@ -1,16 +1,16 @@
 #include "script_component.hpp"
 // Other cTab mods and HSA systems. Other cTab mods: [their CfgPatches, their message event, their message devices]. Both send
 // [recipient, title, body, side key, sender] to the recipient's machine and use the same side keys as ours (b/o/i/c).
-//   MokTech catTab: from their catTab_ui (messagingLoadGUI, messagingOnMessageReceived)
+//   RRI catTab (Rowdy Rodent Industries, formerly MokTech): from their catTab_ui (messagingLoadGUI, messagingOnMessageReceived)
 //   stock cTab: from upstream core (sendMessage, XEH_postInitClient: tablets and androids by ctab_devicetype)
 if (!hasInterface) exitWith {};
 
 GVAR(systems) = [
-    ["mti_catTab_ui", "mti_msg_receive", ["MTI_catTab_tablet", "MTI_catTab_phone"]],
+    ["rri_catTab_ui", "rri_msg_receive", ["RRI_catTab_tablet", "RRI_catTab_phone"]],
     ["ctab_core", "cTab_msg_receive", ("(getNumber (_x >> 'ctab_devicetype') in [2, 3]) && {getNumber (_x >> 'scope') > 0}" configClasses (configFile >> "CfgWeapons")) apply {configName _x}]
 ] select {isClass (configFile >> "CfgPatches" >> _x select 0)};
 
-// helmet cams: stock cTab's camera item, any other mod's item built on it, and any item named a helmet camera (MokTech's
+// helmet cams: stock cTab's camera item, any other mod's item built on it, and any item named a helmet camera (RRI's
 // "[SOB] Helmet Camera" and the like) count as Solus tablet helmet cams (ctab_core updateLists; helmets marked
 // ctab_camera = 1 are in ctab_core's own helmet list)
 GVAR(hCamItems) = ("(configName _x) isKindOf ['ItemcTabHCam', configFile >> 'CfgWeapons'] || {getNumber (_x >> 'scope') == 2 && {'helmet camera' in toLower getText (_x >> 'displayName')} && {getNumber (_x >> 'ItemInfo' >> 'type') != 605}}" configClasses (configFile >> "CfgWeapons")) apply {configName _x};
